@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FuelXpress | Real-Time Tracking</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Maps API -->
+  <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initTrackingMap&v=weekly&libraries=marker" loading="async" async defer></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #F0F4F8;
+      margin: 0;
+      scroll-behavior: smooth;
+    }
+
+    h1 {
+      color: #1E3A8A;
+    }
+
+    /* Map container */
+    #map-container {
+      width: 100%;
+      max-width: 1200px;
+      height: 600px;
+      margin: 2rem auto;
+      border-radius: 2rem;
+      overflow: hidden;
+      border: 2px solid #ddd;
+    }
+
+    /* Dashboard panel */
+    #dashboard {
+      max-width: 1200px;
+      margin: 2rem auto;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      background: white;
+      padding: 1.5rem 2rem;
+      border-radius: 1rem;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      margin: 0.5rem;
+      flex: 1;
+      min-width: 150px;
+      transition: transform 0.3s ease;
+    }
+
+    .stat:hover {
+      transform: translateY(-5px);
+    }
+
+    .stat h2 {
+      font-size: 2rem;
+      color: #1E40AF;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat p {
+      color: #3B82F6;
+      font-weight: 500;
+    }
+
+    /* Buttons */
+    .filter-btn {
+      background: #1E40AF;
+      color: white;
+      padding: 0.5rem 1.5rem;
+      border-radius: 9999px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .filter-btn:hover {
+      background: #3B82F6;
+    }
+  </style>
+</head>
+
+<body class="relative">
+
+  <a href="index.html" class="absolute top-8 left-6 text-blue-800 bg-blue-100 p-3 rounded-full hover:bg-blue-200 transition z-50 shadow-md" title="Back to Home">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+  </a>
+
+  <h1 class="text-4xl font-bold text-center mt-8">FuelXpress | Live Tanker Tracking</h1>
+
+  <!-- Dashboard Counters -->
+  <div id="dashboard">
+    <div class="stat">
+      <h2 id="active-trucks">0</h2>
+      <p>Active Trucks</p>
+    </div>
+    <div class="stat">
+      <h2 id="orders-in-progress">0</h2>
+      <p>Orders in Progress</p>
+    </div>
+    <div class="stat">
+      <h2 id="fuel-delivered">0</h2>
+      <p>Fuel Delivered Today (L)</p>
+    </div>
+    <div class="stat">
+      <h2 id="fastest-delivery">0</h2>
+      <p>Fastest Delivery (min)</p>
+    </div>
+  </div>
+
+  <!-- Map Container -->
+  <div id="map-container"></div>
+
+  <!-- Filters -->
+  <div class="max-w-7xl mx-auto mt-4 flex justify-center gap-4 flex-wrap">
+    <button onclick="filterTrucks('All')" class="filter-btn">All</button>
+    <button onclick="filterTrucks('Petrol')" class="filter-btn">Petrol</button>
+    <button onclick="filterTrucks('Diesel')" class="filter-btn">Diesel</button>
+  </div>
+
+  <script>
+    // Dashboard counters
+    let activeTrucks = 4;
+    let ordersInProgress = 15;
+    let fuelDelivered = 2300;
+    let fastestDelivery = 18;
+
+    // Animate counters
+    function animateCounter(id, target) {
+      const el = document.getElementById(id);
+      let current = 0;
+      const step = target / 50;
+      const interval = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          el.innerText = target;
+          clearInterval(interval);
+        } else {
+          el.innerText = Math.floor(current);
+        }
+      }, 30);
+    }
+
+    // Initialize counters
+    animateCounter('active-trucks', activeTrucks);
+    animateCounter('orders-in-progress', ordersInProgress);
+    animateCounter('fuel-delivered', fuelDelivered);
+    animateCounter('fastest-delivery', fastestDelivery);
+
+    // === GOOGLE MAPS IMPLEMENTATION ===
+    const darkStyle = [
+      { elementType: 'geometry', stylers: [{ color: '#242f3e' }] },
+      { elementType: 'labels.text.stroke', stylers: [{ color: '#242f3e' }] },
+      { elementType: 'labels.text.fill', stylers: [{ color: '#746855' }] },
+      { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#38414e' }] },
+      { featureType: 'road', elementType: 'geometry.stroke', stylers: [{ color: '#212a37' }] },
+      { featureType: 'road', elementType: 'labels.text.fill', stylers: [{ color: '#9ca5b3' }] },
+      { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#17263c' }] },
+      { featureType: 'water', elementType: 'labels.text.fill', stylers: [{ color: '#515c6d' }] },
+      { featureType: 'water', elementType: 'labels.text.stroke', stylers: [{ color: '#17263c' }] }
+    ];
+
+    let map;
+    const markers = [];
+
+    const truckData = [
+      { name: "Truck A", coords: [26.8467, 80.9462], fuel: "Diesel", speed: "45 km/h", distance: "12 km" },
+      { name: "Truck B", coords: [27.1767, 78.0081], fuel: "Petrol", speed: "38 km/h", distance: "8 km" },
+      { name: "Truck C", coords: [28.6139, 77.2090], fuel: "Diesel", speed: "50 km/h", distance: "15 km" },
+      { name: "Truck D", coords: [25.3176, 82.9739], fuel: "Petrol", speed: "42 km/h", distance: "6 km" }
+    ];
+
+    function initTrackingMap() {
+      map = new google.maps.Map(document.getElementById('map-container'), {
+        center: { lat: 26.8467, lng: 80.9462 },
+        zoom: 6,
+        styles: darkStyle,
+        disableDefaultUI: true,
+        mapId: "DEMO_MAP_ID"
+      });
+
+      truckData.forEach(truck => {
+        const truckIcon = document.createElement("div");
+        truckIcon.innerHTML = "🚚";
+        truckIcon.style.fontSize = "24px";
+
+        const marker = new google.maps.marker.AdvancedMarkerElement({
+          position: { lat: truck.coords[0], lng: truck.coords[1] },
+          map: map,
+          title: truck.name,
+          content: truckIcon
+        });
+
+        marker.truckType = truck.fuel;
+
+        const infoWindow = new google.maps.InfoWindow({
+          content: `<b>${truck.name}</b><br>Fuel: ${truck.fuel}<br>Speed: ${truck.speed}<br>Distance: ${truck.distance}`
+        });
+
+        marker.addListener("click", () => {
+          infoWindow.open({
+            anchor: marker,
+            map,
+          });
+        });
+
+        markers.push(marker);
+      });
+    }
+    window.initTrackingMap = initTrackingMap;
+
+    // Filter function
+    function filterTrucks(type) {
+      markers.forEach(marker => {
+        if (type === 'All' || marker.truckType === type) {
+          marker.setMap(map);
+        } else {
+          marker.setMap(null);
+        }
+      });
+    }
+  </script>
+
+</body>
+
+</html>

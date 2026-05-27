@@ -1,0 +1,525 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@import "tailwindcss";
+
+/* =============================================
+   FuelXpress Design System — Global Styles
+   ============================================= */
+
+:root {
+    --orange-glow: rgba(249, 115, 22, 0.15);
+    --blue-glow:   rgba(59, 130, 246, 0.10);
+    --purple-glow: rgba(139, 92, 246, 0.10);
+    --orb-speed-1: 18s;
+    --orb-speed-2: 24s;
+    --orb-speed-3: 30s;
+    --orb-speed-4: 22s;
+}
+
+:root {
+    color-scheme: light;
+}
+
+.dark {
+    color-scheme: dark;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Site variables and keyframes only */
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* High-end grainy texture overlay */
+    position: relative;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+}
+
+::selection {
+    background: rgba(249, 115, 22, 0.2);
+    color: #f97316;
+}
+
+/* =============================================
+   Animated Background Orbs — LIGHT MODE
+   ============================================= */
+
+.animated-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    /* Light mode: clean white base */
+    background: radial-gradient(ellipse at 20% 50%, rgba(255,250,245, 1) 0%, #f8fafc 100%);
+    transition: background 0.5s ease;
+}
+
+/* Dark mode animated-bg */
+.dark .animated-bg {
+    background: radial-gradient(ellipse at 20% 50%, rgba(15, 15, 25, 1) 0%, #030712 100%);
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    will-change: transform;
+}
+
+/* LIGHT MODE orbs — soft pastels */
+.orb-1 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.10) 0%, transparent 70%);
+    top: -15%;
+    left: -10%;
+    animation: orbFloat1 var(--orb-speed-1) ease-in-out infinite alternate;
+}
+
+.orb-2 {
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.07) 0%, transparent 70%);
+    bottom: -20%;
+    right: -15%;
+    animation: orbFloat2 var(--orb-speed-2) ease-in-out infinite alternate;
+}
+
+.orb-3 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.06) 0%, transparent 70%);
+    top: 40%;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: orbFloat3 var(--orb-speed-3) ease-in-out infinite alternate;
+}
+
+.orb-4 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(234, 179, 8, 0.05) 0%, transparent 70%);
+    top: 10%;
+    right: 10%;
+    animation: orbFloat4 var(--orb-speed-4) ease-in-out infinite alternate;
+}
+
+/* DARK MODE orbs — more vivid */
+.dark .orb-1 {
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.18) 0%, transparent 70%);
+}
+.dark .orb-2 {
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, transparent 70%);
+}
+.dark .orb-3 {
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.10) 0%, transparent 70%);
+}
+.dark .orb-4 {
+    background: radial-gradient(circle, rgba(234, 179, 8, 0.07) 0%, transparent 70%);
+}
+
+.noise-overlay {
+    position: absolute;
+    inset: 0;
+    opacity: 0.02;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+}
+
+@keyframes orbFloat1 {
+    0%   { transform: translate(0px, 0px)    scale(1); }
+    33%  { transform: translate(60px, -40px) scale(1.05); }
+    66%  { transform: translate(-30px, 50px) scale(0.97); }
+    100% { transform: translate(40px, 20px)  scale(1.02); }
+}
+
+@keyframes orbFloat2 {
+    0%   { transform: translate(0px, 0px)     scale(1); }
+    33%  { transform: translate(-50px, 30px)  scale(1.03); }
+    66%  { transform: translate(40px, -60px)  scale(0.98); }
+    100% { transform: translate(-20px, -30px) scale(1.04); }
+}
+
+@keyframes orbFloat3 {
+    0%   { transform: translateX(-50%) translateY(0px)   scale(1); }
+    50%  { transform: translateX(-45%) translateY(-40px) scale(1.06); }
+    100% { transform: translateX(-55%) translateY(20px)  scale(0.96); }
+}
+
+@keyframes orbFloat4 {
+    0%   { transform: translate(0px, 0px)    scale(1); }
+    50%  { transform: translate(-30px, 40px) scale(1.08); }
+    100% { transform: translate(20px, -20px) scale(0.94); }
+}
+
+/* =============================================
+   Glass Card — Light & Dark
+   ============================================= */
+
+@utility glass-card {
+    /* Light mode */
+    background: rgba(255, 255, 255, 0.70);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+
+    @variant dark {
+        background: rgba(15, 20, 35, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: none;
+    }
+}
+
+@utility glass-card-light {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+
+    @variant dark {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+}
+
+/* =============================================
+   Orange Glow Button
+   ============================================= */
+.btn-orange {
+    background: #f97316;
+    color: white;
+    font-weight: 700;
+    border-radius: 0.75rem;
+    box-shadow: 0 0 20px rgba(249, 115, 22, 0.25);
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+.btn-orange:hover {
+    background: #ea580c;
+    box-shadow: 0 0 40px rgba(249, 115, 22, 0.45);
+    transform: translateY(-2px) scale(1.02);
+}
+.btn-orange:active {
+    transform: scale(0.97);
+}
+
+/* =============================================
+   Progress Bar Animation
+   ============================================= */
+
+@keyframes progressGrow {
+    from { width: 0%; }
+    to   { width: var(--progress-width); }
+}
+
+.progress-bar-animated {
+    animation: progressGrow 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* =============================================
+   Pulsing Beacon
+   ============================================= */
+
+@keyframes beacon {
+    0%   { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.7); }
+    70%  { box-shadow: 0 0 0 12px rgba(249, 115, 22, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+}
+
+.beacon-pulse {
+    animation: beacon 2s infinite;
+}
+
+/* =============================================
+   Section / Page Backgrounds (utility classes)
+   ============================================= */
+
+.section-bg {
+    /* Light: very subtle off-white / Dark: near-black */
+    background: transparent;
+}
+
+/* =============================================
+   Legal Page Typography
+   ============================================= */
+
+.legal-prose h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    color: inherit;
+}
+.legal-prose p {
+    margin-bottom: 1rem;
+    line-height: 1.75;
+    color: inherit;
+    opacity: 0.75;
+}
+.legal-prose ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+    opacity: 0.75;
+}
+.legal-prose ul li {
+    margin-bottom: 0.4rem;
+    line-height: 1.7;
+}
+
+/* =============================================
+   Scrollbar Styling — Light & Dark
+   ============================================= */
+
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { 
+    background: rgba(148, 163, 184, 0.2); 
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: #f97316; }
+
+.dark ::-webkit-scrollbar-track { background: transparent; }
+.dark ::-webkit-scrollbar-thumb { background: rgba(51, 65, 85, 0.5); }
+
+@layer base {
+    html { scroll-behavior: smooth; }
+}
+
+/* =============================================
+   ANIMATION UTILITY LAYER — FuelXpress Premium
+   GPU-accelerated, additive only
+   ============================================= */
+
+/* ── Micro-interaction: card hover lift + glow ── */
+.fx-card {
+    transition:
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.28s ease;
+    will-change: transform, box-shadow;
+}
+.fx-card:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.08),
+        0 0 0 1px rgba(249, 115, 22, 0.08);
+}
+.dark .fx-card:hover {
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.4),
+        0 0 30px rgba(249, 115, 22, 0.06);
+}
+
+/* ── Orange glow ring on interactive elements ── */
+.fx-glow-hover {
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+    will-change: transform, box-shadow;
+}
+.fx-glow-hover:hover {
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.25), 0 0 18px rgba(249, 115, 22, 0.15);
+    transform: scale(1.03);
+}
+
+/* ── Sidebar/nav item hover pill ── */
+.fx-nav-item {
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    will-change: transform;
+}
+.fx-nav-item:hover {
+    transform: translateX(3px);
+}
+
+/* ── Custom Interactive Card ── */
+@utility fx-card-interactive {
+    @apply transition-all duration-300 cursor-pointer;
+    
+    &:hover {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(249, 115, 22, 0.2);
+        transform: translateY(-2px);
+    }
+}
+
+/* ── Soft lift for stat/metric cards ── */
+.fx-stat-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    will-change: transform;
+}
+.fx-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(249, 115, 22, 0.1);
+}
+
+/* ── Shimmer skeleton loader ── */
+@keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position:  200% 0; }
+}
+.fx-skeleton {
+    background: linear-gradient(
+        90deg,
+        rgba(148, 163, 184, 0.12) 25%,
+        rgba(148, 163, 184, 0.22) 50%,
+        rgba(148, 163, 184, 0.12) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s ease-in-out infinite;
+    border-radius: 0.75rem;
+}
+.dark .fx-skeleton {
+    background: linear-gradient(
+        90deg,
+        rgba(30, 41, 59, 0.6) 25%,
+        rgba(51, 65, 85, 0.8) 50%,
+        rgba(30, 41, 59, 0.6) 75%
+    );
+    background-size: 200% 100%;
+}
+
+/* ── Stagger delay utilities ── */
+.fx-delay-1 { transition-delay: 0.06s; }
+.fx-delay-2 { transition-delay: 0.12s; }
+.fx-delay-3 { transition-delay: 0.18s; }
+.fx-delay-4 { transition-delay: 0.24s; }
+.fx-delay-5 { transition-delay: 0.30s; }
+
+/* ── Smooth floating keyframe (for hero elements) ── */
+@keyframes fxFloat {
+    0%   { transform: translateY(0px); }
+    50%  { transform: translateY(-8px); }
+    100% { transform: translateY(0px); }
+}
+.fx-float {
+    animation: fxFloat 5s ease-in-out infinite;
+    will-change: transform;
+}
+.fx-float-slow {
+    animation: fxFloat 8s ease-in-out infinite;
+    will-change: transform;
+}
+
+/* ── Subtle pulse ring (for live indicators) ── */
+@keyframes fxPulseRing {
+    0%   { box-shadow: 0 0 0 0   rgba(249, 115, 22, 0.5); }
+    70%  { box-shadow: 0 0 0 10px rgba(249, 115, 22, 0); }
+    100% { box-shadow: 0 0 0 0   rgba(249, 115, 22, 0); }
+}
+.fx-pulse-ring {
+    animation: fxPulseRing 2.2s cubic-bezier(0.66, 0, 0, 1) infinite;
+}
+
+/* ── Button micro-press ── */
+.fx-btn {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    will-change: transform;
+}
+.fx-btn:active  { transform: scale(0.96); }
+.fx-btn:hover:not(:active) { transform: translateY(-1px); }
+
+/* ── Image reveal subtle scale ── */
+.fx-img-reveal {
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+    overflow: hidden;
+}
+.fx-img-reveal:hover img,
+.fx-img-reveal:hover > * {
+    transform: scale(1.03);
+}
+
+/* ── Reduced motion — respect user preference ── */
+
+@media (prefers-reduced-motion: reduce) {
+    .fx-card, .fx-glow-hover, .fx-nav-item, .fx-stat-card,
+    .fx-float, .fx-float-slow, .fx-btn, .fx-img-reveal,
+    .fx-skeleton, .fx-pulse-ring, .beacon-pulse,
+    .orb-1, .orb-2, .orb-3, .orb-4 {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
+/* Sidebar Navigation Item */
+.fx-nav-item {
+    @apply relative overflow-hidden transition-all duration-300;
+}
+
+/* Beacon Pulse for Active Delivery */
+.beacon-pulse {
+    box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.7);
+    animation: beacon 2s infinite;
+}
+
+@keyframes beacon {
+    70% { box-shadow: 0 0 0 10px rgba(249, 115, 22, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+}
+
+/* Interactive Glass Card upgrade */
+@utility glass-card-interactive {
+    @apply glass-card transition-all duration-300;
+    
+    &:hover {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(148, 163, 184, 0.3); /* slate-500/30 */
+    }
+
+    @variant dark {
+        &:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fx-card, .fx-glow-hover, .fx-nav-item, .fx-stat-card,
+    .fx-float, .fx-float-slow, .fx-btn, .fx-img-reveal,
+    .fx-skeleton, .fx-pulse-ring, .beacon-pulse,
+    .orb-1, .orb-2, .orb-3, .orb-4 {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
+/* =============================================
+   Utility: Hidden Scrollbar
+   ============================================= */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+

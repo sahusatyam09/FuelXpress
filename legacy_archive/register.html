@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FuelXpress Login</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #0A2540, #1c3d5a);
+            overflow: hidden;
+            font-family: Inter, sans-serif;
+        }
+
+        /* floating circles */
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 122, 0, 0.15);
+            animation: float 10s infinite ease-in-out;
+        }
+
+        .circle:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: -80px;
+            left: -80px;
+        }
+
+        .circle:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            bottom: -60px;
+            right: -60px;
+            animation-delay: 2s;
+        }
+
+        .circle:nth-child(3) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            left: 10%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-30px)
+            }
+
+            100% {
+                transform: translateY(0)
+            }
+        }
+
+        /* glass card */
+
+        .card {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        /* form animation */
+
+        .form-box {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all .5s;
+        }
+
+        .active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* input focus */
+
+        input:focus {
+            outline: none;
+            border-color: #FF7A00;
+            box-shadow: 0 0 0 2px rgba(255, 122, 0, .2);
+        }
+
+        /* button hover */
+
+        .btn {
+            transition: all .3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(255, 122, 0, .4);
+        }
+
+        /* tab hover */
+
+        .tab:hover {
+            color: #FF7A00;
+        }
+    </style>
+
+</head>
+
+<body class="flex items-center justify-center min-h-screen relative">
+
+    <a href="index.html" class="absolute top-6 left-6 text-white bg-white/10 p-3 rounded-full hover:bg-white/20 transition backdrop-blur-sm z-50" title="Back to Home">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+    </a>
+
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+
+    <div class="card shadow-2xl rounded-3xl w-[420px] p-8 relative z-10">
+
+        <h1 class="text-3xl font-bold text-center mb-6">
+            Fuel<span class="text-orange-500">Xpress</span>
+        </h1>
+
+        <div class="flex justify-center space-x-6 mb-6">
+
+            <button onclick="showLogin()" class="tab font-semibold">
+                Login
+            </button>
+
+            <button onclick="showRegister()" class="tab font-semibold text-orange-500">
+                Registernode
+            </button>
+
+        </div>
+
+        <!-- LOGIN -->
+
+        <div id="loginForm" class="form-box active">
+
+            <h2 class="text-xl font-bold mb-4 text-center">User Login</h2>
+
+            <input id="loginEmail" type="text" placeholder="User ID / Email"
+                class="w-full border p-3 rounded mb-4 transition">
+
+            <input id="loginPass" type="password" placeholder="Password"
+                class="w-full border p-3 rounded mb-4 transition">
+
+            <button onclick="loginUser()" class="btn w-full bg-orange-500 text-white p-3 rounded font-bold">
+                Login
+            </button>
+
+        </div>
+
+        <!-- REGISTER -->
+
+        <div id="registerForm" class="form-box">
+
+            <h2 class="text-xl font-bold mb-4 text-center">Create Account</h2>
+
+            <input id="name" type="text" placeholder="Full Name" class="w-full border p-3 rounded mb-3">
+
+            <input id="email" type="email" placeholder="Email" class="w-full border p-3 rounded mb-3">
+
+            <input id="phone" type="text" placeholder="Phone Number" class="w-full border p-3 rounded mb-3">
+
+            <input id="vehicle" type="text" placeholder="Vehicle Number" class="w-full border p-3 rounded mb-3">
+
+            <input id="location" type="text" placeholder="Address / Location" class="w-full border p-3 rounded mb-3">
+
+            <input id="password" type="password" placeholder="Password" class="w-full border p-3 rounded mb-4">
+
+            <button onclick="registerUser()" class="btn w-full bg-orange-500 text-white p-3 rounded font-bold">
+                Register
+            </button>
+
+        </div>
+
+        <!-- OTP VERIFICATION -->
+
+        <div id="otpForm" class="form-box">
+
+            <h2 class="text-xl font-bold mb-4 text-center">Verify Identity</h2>
+            <p class="text-sm text-center mb-6 text-gray-700">Enter the 4-digit OTP sent to your Email and Phone.</p>
+
+            <input id="otpInput" type="text" placeholder="Enter OTP"
+                class="w-full border p-3 rounded mb-4 text-center text-xl tracking-widest font-bold">
+
+            <button onclick="verifyOTP()" class="btn w-full bg-orange-500 text-white p-3 rounded font-bold">
+                Verify & Register
+            </button>
+
+            <button onclick="showRegister()"
+                class="w-full mt-4 text-sm text-gray-500 hover:text-orange-500 transition font-medium">
+                Back to Registration
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        let generatedOTP = null;
+        let pendingUser = null;
+
+        function showOTP() {
+            document.getElementById("otpForm").classList.add("active");
+            document.getElementById("registerForm").classList.remove("active");
+            document.getElementById("loginForm").classList.remove("active");
+        }
+
+        function showLogin() {
+            document.getElementById("loginForm").classList.add("active");
+            document.getElementById("registerForm").classList.remove("active");
+            if (document.getElementById("otpForm")) {
+                document.getElementById("otpForm").classList.remove("active");
+            }
+        }
+
+        function showRegister() {
+            document.getElementById("registerForm").classList.add("active");
+            document.getElementById("loginForm").classList.remove("active");
+            if (document.getElementById("otpForm")) {
+                document.getElementById("otpForm").classList.remove("active");
+            }
+        }
+
+        function registerUser() {
+            let name = document.getElementById("name").value
+            let email = document.getElementById("email").value
+            let phone = document.getElementById("phone").value
+            let vehicle = document.getElementById("vehicle").value
+            let location = document.getElementById("location").value
+            let password = document.getElementById("password").value
+
+            if (name == "" || email == "" || phone == "" || vehicle == "" || location == "" || password == "") {
+                alert("Please fill all details")
+                return
+            }
+
+            // --- STRICT PATTERN VALIDATIONS ---
+            const emailRegex = /^[^\s@]+@[^\s@]+\.com$/;
+            if (!emailRegex.test(email)) {
+                alert("Verification Failed: Email must perfectly format an '@' symbol and end deeply with '.com' !");
+                return;
+            }
+
+            const phoneRegex = /^[0-9]{10}$/;
+            if (!phoneRegex.test(phone)) {
+                alert("Verification Failed: Phone number must absolutely be exactly 10 digits with no text!");
+                return;
+            }
+
+            const vehicleRegex = /^[A-Za-z0-9]{6,10}$/;
+            if (!vehicleRegex.test(vehicle)) {
+                alert("Verification Failed: Vehicle number must strictly be Alphanumeric (Letters and Numbers only) without any spaces or special characters!");
+                return;
+            }
+
+            pendingUser = {
+                name: name,
+                email: email,
+                phone: phone,
+                vehicle: vehicle,
+                location: location,
+                password: password
+            }
+
+            // --- OTP GENERATION ---
+            generatedOTP = Math.floor(1000 + Math.random() * 9000).toString();
+            alert(`🔐 SECURE OTP SENT!\n\nEmail Delivery: ${email}\nSMS Delivery: ${phone}\n\n[SIMULATION] Your code is: ${generatedOTP}`);
+
+            showOTP();
+        }
+
+        async function verifyOTP() {
+            let enteredOTP = document.getElementById("otpInput").value;
+
+            if (enteredOTP === generatedOTP) {
+                // Verified securely, saving user to Database!
+                try {
+                    const response = await fetch('/register', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(pendingUser)
+                    });
+
+                    if (response.ok) {
+                        alert("✅ OTP Verified successfully! Identity confirmed. Registration Complete.");
+
+                        // Keep local storage copy for the login simulation
+                        localStorage.setItem(pendingUser.email, JSON.stringify(pendingUser));
+
+                        // Reset the form
+                        document.getElementById("name").value = "";
+                        document.getElementById("email").value = "";
+                        document.getElementById("phone").value = "";
+                        document.getElementById("vehicle").value = "";
+                        document.getElementById("location").value = "";
+                        document.getElementById("password").value = "";
+                        document.getElementById("otpInput").value = "";
+
+                        showLogin();
+                    } else {
+                        alert("❌ Database Error: Registration failed on the server.");
+                    }
+                } catch (err) {
+                    alert("❌ Server Connection Error.");
+                }
+            } else {
+                alert("❌ Incorrect OTP entered! Verification failed.");
+            }
+        }
+
+        function loginUser() {
+
+            let email = document.getElementById("loginEmail").value
+            let pass = document.getElementById("loginPass").value
+
+            let user = JSON.parse(localStorage.getItem(email))
+
+            if (user == null) {
+
+                alert("User not found")
+
+                return
+            }
+
+            if (user.password === pass) {
+
+                alert("Login Successful")
+
+                window.location.href = "order.html"
+
+            }
+
+            else {
+
+                alert("Incorrect Password")
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

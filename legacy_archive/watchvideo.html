@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crazy Watch Video Button</title>
+<style>
+  body {margin:0;font-family:sans-serif;background:#111;color:#fff;}
+  
+  /* Floating watch video button */
+  #watchBtn {
+    position:fixed;
+    bottom:40px;
+    right:40px;
+    width:80px;
+    height:80px;
+    background:linear-gradient(45deg,#ff6b6b,#fbbf24);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    cursor:pointer;
+    box-shadow:0 0 30px #ff6b6b, 0 0 60px #fbbf24;
+    animation:pulse 2s infinite;
+    z-index:1000;
+  }
+
+  #watchBtn:hover {transform:scale(1.1);}
+
+  @keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.15); box-shadow:0 0 50px #ff6b6b,0 0 100px #fbbf24;}
+    100%{transform:scale(1);}
+  }
+
+  /* Fullscreen overlay panel */
+  #videoOverlay {
+    position:fixed;
+    top:100%;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.95);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    transition:top 0.6s ease;
+    z-index:999;
+  }
+
+  #videoOverlay.active {top:0;}
+
+  #videoOverlay iframe {
+    width:90%;
+    max-width:800px;
+    height:450px;
+    border:none;
+    border-radius:12px;
+  }
+
+  #closeOverlay {
+    margin-top:20px;
+    padding:10px 20px;
+    background:#ff6b6b;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+    color:white;
+    font-size:16px;
+    box-shadow:0 5px 20px rgba(255,107,107,0.5);
+    transition:transform 0.2s;
+  }
+
+  #closeOverlay:hover {transform:scale(1.1);}
+</style>
+</head>
+<body>
+
+<!-- Floating Watch Video Button -->
+<div id="watchBtn">▶️</div>
+
+<!-- Fullscreen Video Overlay -->
+<div id="videoOverlay">
+  <iframe id="videoPlayer" src="" allowfullscreen></iframe>
+  <button id="closeOverlay">Close</button>
+</div>
+
+<script>
+const watchBtn = document.getElementById('watchBtn');
+const videoOverlay = document.getElementById('videoOverlay');
+const videoPlayer = document.getElementById('videoPlayer');
+const closeOverlay = document.getElementById('closeOverlay');
+
+// Open overlay and load video
+watchBtn.addEventListener('click', () => {
+  videoPlayer.src = "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1"; // Replace with your video
+  videoOverlay.classList.add('active');
+});
+
+// Close overlay and stop video
+closeOverlay.addEventListener('click', () => {
+  videoOverlay.classList.remove('active');
+  videoPlayer.src = "";
+});
+</script>
+
+</body>
+</html>
